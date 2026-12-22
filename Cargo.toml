@@ -1,0 +1,50 @@
+[package]
+authors = ["Elad Karako <eladkarako@gmail.com>"]
+categories = ["command-line-utilities", "text-processing"]
+description = "transparent launcher for rtk. rename it."
+documentation = "https://github.com/eladkarako/rtk_launcher#readme"
+edition = "2024"
+homepage = "https://github.com/eladkarako/rtk_launcher"
+keywords = ["cli"]
+license = "MIT"
+name = "rtk_launcher"
+readme = "README.md"
+repository = "https://github.com/eladkarako/rtk_launcher"
+rust-version = "1.93.0"
+version = "26.12.23"
+
+[[bin]]
+name = "rtk_launcher"
+path = "src/main.rs"
+
+
+[dependencies]
+# Error context with readable messages.
+anyhow = "1.0.105"
+# Console control handler (CTRL+C, CTRL+BREAK, close, logoff, shutdown on Windows).
+# The "termination" feature also covers SIGTERM/SIGHUP on Unix.
+ctrlc = { version = "3.5.4", features = ["termination"] }
+
+
+[target.x86_64-pc-windows-msvc.build-dependencies]
+toml = "1.2.3"
+winres = "0.1.12"
+
+[target.i686-pc-windows-msvc.build-dependencies]
+toml = "1.2.3"
+winres = "0.1.12"
+
+[target.aarch64-pc-windows-msvc.build-dependencies]
+toml = "1.2.3"
+winres = "0.1.12"
+
+
+[profile.release]
+codegen-units = 1    # Single unit for better optimization and smaller binary size
+debug = false        # Strip debug symbols for smaller binary
+incremental = false  # Disable incremental compilation for cleaner builds
+lto = true           # Link-time optimization for better performance
+opt-level = 3        # prioritizes speed (loop unrolling, better branch prediction, instruction cache fit) over binary size.
+panic = "abort"      # Replace unwinding with abort (smaller binary, faster panics)
+rpath = false        # Don't embed runtime library search paths
+strip = true         # Strip all symbols from final binary
