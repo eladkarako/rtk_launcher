@@ -1,5 +1,7 @@
 # ![](resources/logos/app.png) `rtk_launcher`
 
+<img src="resources/logos/screenshot.png" />
+
 1. download `rtk` and `rtk-proxy` from https://github.com/rtk-ai/rtk/releases
 2. unpack and copy the `rtk` and `rtk-proxy` binaries to a new folder somewhere.
 3. under that folder, create a new folder named `rtk_launchers`.
