@@ -136,3 +136,11 @@ and just pass-through what it can't handle.
 
 for simplicity I ignore `RTK_INSTALL_DIR` if you need `rtk`, add it to the `PATH`.  
 but it work better if `rtk` is (in a same way, identical to the launcher) transparent.
+
+<hr/>
+
+when you view the `rtk gain` you'll see the pass-through, don't worry about it.  
+it is expected, there are far more launchers than what rtk actually supports,  
+and rtk handles it well, just launching it as is.  
+
+<img src="resources/logos/screenshot_gain.jpg" />
